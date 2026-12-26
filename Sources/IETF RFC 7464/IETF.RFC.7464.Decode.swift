@@ -5,7 +5,7 @@ import Stream
 
 extension IETF.RFC.`7464` {
 
-    @frozen public enum Decode {}
+    public enum Decode {}
 }
 
 extension IETF.RFC.`7464`.Decode {

@@ -3,7 +3,7 @@ public import IETF_RFC_8259
 
 extension IETF.RFC.`7464` {
 
-    @frozen public enum Encode {}
+    public enum Encode {}
 }
 
 extension IETF.RFC.`7464`.Encode {

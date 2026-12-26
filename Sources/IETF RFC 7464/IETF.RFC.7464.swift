@@ -3,7 +3,7 @@ public import IETF_RFC_6838
 
 extension IETF.RFC {
 
-    @frozen public enum `7464` {}
+    public enum `7464` {}
 }
 
 extension IETF.RFC.`7464` {
