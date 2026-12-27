@@ -53,4 +53,12 @@ import Testing
             ]
         )
     }
+
+    @Test func `a malformed text says what the JSON reader found`() throws {
+        guard case .failure(.malformed(let error)) = `IETF.RFC.7464 Tests`.elements("~bad\n").first else {
+            Issue.record("the text is not refused as malformed")
+            return
+        }
+        #expect(IETF.RFC.`7464`.Error.malformed(error).description == "Not a JSON text: \(error)")
+    }
 }

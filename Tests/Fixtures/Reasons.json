@@ -1,0 +1,44 @@
+[
+  {
+    "place": "Sources/IETF RFC 7464/IETF.RFC.7464.Decode.swift parse index",
+    "digest": "8b6a4e227ecd6af8-fd141239fa1fa74d",
+    "claim": "safe",
+    "reason": "extracting(droppingFirst:) takes every length from 0 up, also one past the end. used is a consumed that Decoder.decode of this package gives: scan.next (starts at 1 and only grows), marks - 1 after `if marks > 1`, 1, or a result of Decoder.count, which is an index or the count of its input. None is below 0.",
+    "writer": 10119
+  },
+  {
+    "place": "Sources/IETF RFC 7464/IETF.RFC.7464.Decoder.swift decode index",
+    "digest": "58e726e18ef3536e-52c85b2da104f57c",
+    "claim": "safe",
+    "reason": "`while scan.next < input.count` holds here, and scan.next is never below 0: Scan starts it at `var next = 1`, and only `next += 1` in Scan.take changes it.",
+    "writer": 10119
+  },
+  {
+    "place": "Sources/IETF RFC 7464/IETF.RFC.7464.Decoder.swift decode index",
+    "digest": "42417f5682c0b4e7-52c85b2da104f57c",
+    "claim": "safe",
+    "reason": "extracting(first:) takes every length from 0 up. consumed is scan.next, which Scan starts at `var next = 1` and only `next += 1` in Scan.take changes.",
+    "writer": 10119
+  },
+  {
+    "place": "Sources/IETF RFC 7464/IETF.RFC.7464.Decoder.swift finish index",
+    "digest": "97d5735c321f9151-7c68d35f418a5141",
+    "claim": "safe",
+    "reason": "extracting(droppingFirst:) takes every length from 0 up, also one past the end, and the length handed over is the literal 1.",
+    "writer": 10119
+  },
+  {
+    "place": "Sources/IETF RFC 7464/IETF.RFC.7464.Decoder.swift read index",
+    "digest": "f6e898a4104a6f19-29871cddb89a8189",
+    "claim": "safe",
+    "reason": "extracting(last:) takes every length from 0 up, also one above the count, and the length handed over is the literal 1.",
+    "writer": 10119
+  },
+  {
+    "place": "Sources/IETF RFC 7464/IETF.RFC.7464.Decode.swift IETF.RFC.`7464`.Decode.parse comparison",
+    "digest": "b893bde497ad2c2c",
+    "claim": "unnoticeable",
+    "reason": "The comparison only decides marks, and marks is only handed to elements.reserveCapacity(marks). Another number reserves more or less memory and changes no element that parse gives.",
+    "writer": 10119
+  }
+]

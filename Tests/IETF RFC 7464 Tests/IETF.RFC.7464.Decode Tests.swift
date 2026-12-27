@@ -39,4 +39,8 @@ import Testing
     @Test func `a span of bytes is read whole`() {
         #expect(IETF.RFC.`7464`.Decode.parse(`IETF.RFC.7464 Tests`.bytes("~1\n~2\n").span) == [.success(1), .success(2)])
     }
+
+    @Test func `white space before a text is no text of its own`() {
+        #expect(`IETF.RFC.7464 Tests`.elements("~\n \n1\n~\n[\n]\n") == [.success(1), .success([])])
+    }
 }

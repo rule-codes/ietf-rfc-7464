@@ -15,22 +15,25 @@ extension IETF.RFC.`7464`.Decode {
     ) -> [Result<IETF.RFC.`8259`.Value, IETF.RFC.`7464`.Error>] {
         var decoder = IETF.RFC.`7464`.Decoder()
         var elements: [IETF.RFC.`7464`.Decoder.Message] = []
-        elements.reserveCapacity(bytes.indices.count { bytes[$0].bitPattern == ASCII.Character.Control.rs })
-        var start = 0
+        var marks = 0
+        for index in bytes.indices where bytes[index].bitPattern == ASCII.Character.Control.rs { marks += 1 }
+        elements.reserveCapacity(marks)
+        var rest = bytes
         while true {
-            let rest = bytes.extracting(start...)
+            let used: Int
             switch decoder.decode(rest) {
             case .message(let element, let consumed):
                 elements.append(element)
-                start += consumed
+                used = consumed
 
             case .skipped(let consumed):
-                start += consumed
+                used = consumed
 
             case .more:
                 if let last = decoder.end(rest) { elements.append(last) }
                 return elements
             }
+            rest = rest.extracting(droppingFirst: used)
         }
     }
 
