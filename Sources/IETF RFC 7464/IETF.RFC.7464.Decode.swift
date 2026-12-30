@@ -16,7 +16,7 @@ extension IETF.RFC.`7464`.Decode {
         var decoder = IETF.RFC.`7464`.Decoder()
         var elements: [IETF.RFC.`7464`.Decoder.Message] = []
         var marks = 0
-        for index in bytes.indices where bytes[index].bitPattern == ASCII.Character.Control.rs { marks += 1 }
+        for index in bytes.indices where bytes[index] == ASCII.Code.rs.byte { marks += 1 }
         elements.reserveCapacity(marks)
         var rest = bytes
         while true {

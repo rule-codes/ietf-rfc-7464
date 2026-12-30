@@ -1,4 +1,5 @@
 import ASCII
+import Byte
 public import IETF_RFC_8259
 
 extension IETF.RFC.`7464` {
@@ -13,9 +14,9 @@ extension IETF.RFC.`7464`.Encode {
         into buffer: inout Buffer,
         options: IETF.RFC.`8259`.Encode.Options = IETF.RFC.`8259`.Encode.Options()
     ) where Buffer.Element == UInt8 {
-        buffer.append(ASCII.Character.Control.rs)
+        buffer.append(ASCII.Code.rs.byte.bitPattern)
         IETF.RFC.`8259`.Encode.encode(value, into: &buffer, options: options)
-        buffer.append(ASCII.Character.Control.lf)
+        buffer.append(ASCII.Code.lf.byte.bitPattern)
     }
 
     public static func encode(

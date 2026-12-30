@@ -21,17 +21,17 @@ extension IETF.RFC.`7464`.Decoder: Stream.Decoder {
 
     public mutating func decode(_ input: Span<Byte>) throws(Never) -> sending Stream.Decoded<Message> {
         guard !input.isEmpty else { return .more(consumed: 0) }
-        guard input[0].bitPattern == ASCII.Character.Control.rs else { return outside(input) }
-        let marks = Self.count(input) { $0 == ASCII.Character.Control.rs }
+        guard input[0] == ASCII.Code.rs.byte else { return outside(input) }
+        let marks = Self.count(input) { $0 == ASCII.Code.rs.byte }
         if marks > 1 { return .skipped(consumed: marks - 1) }
         while scan.next < input.count {
-            let byte = input[scan.next].bitPattern
-            if byte == ASCII.Character.Control.rs {
+            let byte = input[scan.next]
+            if byte == ASCII.Code.rs.byte {
                 let consumed = scan.next
                 return .message(finish(input.extracting(first: consumed)), consumed: consumed)
             }
             scan.take(byte)
-            if byte == ASCII.Character.Control.lf, scan.isWhole {
+            if byte == ASCII.Code.lf.byte, scan.isWhole {
                 let consumed = scan.next
                 return .message(finish(input.extracting(first: consumed)), consumed: consumed)
             }
@@ -47,8 +47,8 @@ extension IETF.RFC.`7464`.Decoder: Stream.Decoder {
 
 extension IETF.RFC.`7464`.Decoder {
 
-    static func count(_ input: Span<Byte>, while matches: (UInt8) -> Bool) -> Int {
-        for index in input.indices where !matches(input[index].bitPattern) { return index }
+    static func count(_ input: Span<Byte>, while matches: (Byte) -> Bool) -> Int {
+        for index in input.indices where !matches(input[index]) { return index }
         return input.count
     }
 
@@ -65,7 +65,7 @@ extension IETF.RFC.`7464`.Decoder {
             return .message(.failure(.trailing), consumed: 1)
 
         case .failed:
-            return .skipped(consumed: Self.count(input) { $0 != ASCII.Character.Control.rs })
+            return .skipped(consumed: Self.count(input) { $0 != ASCII.Code.rs.byte })
         }
     }
 
