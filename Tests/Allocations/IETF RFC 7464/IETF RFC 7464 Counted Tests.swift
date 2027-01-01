@@ -23,7 +23,7 @@
 
         @Test
         func `IETF.RFC.7464 writes an element into a buffer with room`() {
-            var buffer: [UInt8] = []
+            var buffer: [Byte] = []
             buffer.reserveCapacity(64)
             Self.record("IETF.RFC.`7464`.Encode.encode(_:into:options:)", expected: 0) {
                 buffer.removeAll(keepingCapacity: true)
