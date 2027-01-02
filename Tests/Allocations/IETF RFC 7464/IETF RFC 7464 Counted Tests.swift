@@ -4,7 +4,7 @@
     import Testing
 
     extension Allocations {
-        static let sequence: [Byte] = [0x1E, 0x31, 0x0A].map { Byte(bitPattern: $0) }
+        static let sequence: [Byte] = [Byte](bitPatterns: [0x1E, 0x31, 0x0A])
 
         @Test
         func `IETF.RFC.7464 reads a sequence from a span`() {
